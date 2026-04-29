@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeVibe — أثاث يعكس شخصيتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cairo:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Home<span>Vibe</span></a>
+    <ul class="nav-links">
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="nav-mobile" id="mobileNav">
+    <ul>
+      <li><a href="#products" onclick="toggleMenu()">المنتجات</a></li>
+      <li><a href="#about" onclick="toggleMenu()">من نحن</a></li>
+      <li><a href="#contact" onclick="toggleMenu()">اتصل بنا</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">✨ مجموعة 2025 الجديدة</div>
+      <h1>أثاث يعكس <em>شخصيتك</em> ويُلهم مساحتك</h1>
+      <p>نقدم لك أرقى قطع الأثاث المنزلي بتصاميم عصرية وجودة استثنائية، لأن بيتك يستحق الأفضل.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">تسوّق الآن</a>
+        <a href="#about" class="btn-outline">تعرف علينا</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-tag">🔥 خصم 20% على الطلبات الأولى</div>
+      <div class="hero-card">
+        <div class="card-img">🛋️</div>
+        <h3>كنبة فيلا لوكس</h3>
+        <div class="price">3,200 جنيه</div>
+      </div>
+      <div class="hero-stats">
+        <strong>+1,200</strong>
+        <span>عميل سعيد</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories fade-in">
+    <div class="section-header">
+      <span class="section-label">تصفح حسب الفئة</span>
+      <h2>كل ما تحتاجه لبيتك</h2>
+      <p>من غرفة النوم إلى الصالون، عندنا كل القطع التي تكمل ديكورك بأناقة</p>
+    </div>
+    <div class="cats-grid">
+      <a href="#products" class="cat-card" onclick="filterProducts('bedroom')">
+        <span class="cat-icon">🛏️</span>
+        <h3>غرف نوم</h3>
+        <span>24 منتج</span>
+      </a>
+      <a href="#products" class="cat-card" onclick="filterProducts('living')">
+        <span class="cat-icon">🛋️</span>
+        <h3>غرف معيشة</h3>
+        <span>18 منتج</span>
+      </a>
+      <a href="#products" class="cat-card" onclick="filterProducts('kitchen')">
+        <span class="cat-icon">🍳</span>
+        <h3>مطابخ</h3>
+        <span>15 منتج</span>
+      </a>
+      <a href="#products" class="cat-card" onclick="filterProducts('chairs')">
+        <span class="cat-icon">🪑</span>
+        <h3>كراسي وطاولات</h3>
+        <span>30 منتج</span>
+      </a>
+      <a href="#products" class="cat-card" onclick="filterProducts('outdoor')">
+        <span class="cat-icon">🌿</span>
+        <h3>أثاث خارجي</h3>
+        <span>12 منتج</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" style="padding-top:60px;">
+    <div class="section-header fade-in">
+      <span class="section-label">أبرز المنتجات</span>
+      <h2>مختارات HomeVibe</h2>
+      <p>أحدث القطع وأكثرها طلبًا من عملائنا</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2rem;justify-content:center;" id="filterTabs">
+      <button class="filter-tab active" onclick="filterProducts('all',this)">الكل</button>
+      <button class="filter-tab" onclick="filterProducts('bedroom',this)">غرف نوم</button>
+      <button class="filter-tab" onclick="filterProducts('living',this)">معيشة</button>
+      <button class="filter-tab" onclick="filterProducts('kitchen',this)">مطابخ</button>
+      <button class="filter-tab" onclick="filterProducts('chairs',this)">كراسي وطاولات</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us fade-in">
+    <div class="section-header">
+      <span class="section-label">لماذا HomeVibe</span>
+      <h2>تجربة تسوق لا مثيل لها</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>توصيل سريع</h3>
+        <p>نوصل لجميع أنحاء مصر خلال 3-5 أيام عمل</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>جودة مضمونة</h3>
+        <p>ضمان سنة كاملة على جميع منتجاتنا</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>دفع آمن</h3>
+        <p>تحويل بنكي أو دفع عند الاستلام</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>إرجاع مجاني</h3>
+        <p>إرجاع واسترداد كامل خلال 14 يوم</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual fade-in">
+      <div class="about-img">🏡</div>
+      <div class="about-chip">
+        <div class="num">10+</div>
+        <span>سنوات خبرة<br>في الأثاث</span>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <span class="section-label">من نحن</span>
+      <h2>نصنع المنازل الأجمل منذ 2015</h2>
+      <p>HomeVibe هو أكثر من مجرد متجر أثاث — نحن نؤمن أن كل منزل يحكي قصة، وكل قطعة أثاث تُضيف فصلًا جديدًا.</p>
+      <p>نختار بعناية أرقى الخامات ونتعاون مع أفضل المصنّعين لنقدم لك تصاميم تجمع بين الجمال والمتانة.</p>
+      <ul class="about-list">
+        <li>أكثر من 1,200 عميل راضٍ</li>
+        <li>200+ منتج متنوع في جميع الفئات</li>
+        <li>فريق تصميم داخلي متخصص</li>
+        <li>خدمة ما بعد البيع على مدار الساعة</li>
+      </ul>
+      <a href="#contact" class="btn-primary">تواصل معنا</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header fade-in">
+      <span class="section-label">اتصل بنا</span>
+      <h2>نحن هنا لمساعدتك</h2>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info fade-in">
+        <h2>تواصل معنا</h2>
+        <p>سواء كان لديك سؤال أو تريد طلب مخصص، فريقنا مستعد دائمًا.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="icon">📍</div>
+            <div><strong>العنوان</strong><span>القاهرة، مصر — شارع التحرير 45</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📞</div>
+            <div><strong>الهاتف</strong><span>01000000000+</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">📧</div>
+            <div><strong>البريد</strong><span>hello@homevibe.eg</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">⏰</div>
+            <div><strong>ساعات العمل</strong><span>السبت – الخميس: 9ص – 9م</span></div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <p>القاهرة — شارع التحرير 45</p>
+          <small style="color:var(--gray);font-size:0.78rem;">استبدل بـ Google Maps Embed</small>
+        </div>
+      </div>
+      <div class="contact-form fade-in">
+        <h3>أرسل طلبك أو استفسارك</h3>
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" id="cName" placeholder="محمد أحمد">
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="cPhone" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>العنوان</label>
+          <input type="text" id="cAddress" placeholder="المحافظة، الحي، الشارع">
+        </div>
+        <div class="form-group">
+          <label>طريقة الدفع</label>
+          <div class="payment-opts">
+            <div class="payment-opt active" onclick="selectPayment(this,'transfer')">💳 تحويل بنكي</div>
+            <div class="payment-opt" onclick="selectPayment(this,'cod')">📦 عند التسليم</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>رسالتك أو ملاحظات الطلب</label>
+          <textarea id="cMsg" placeholder="اكتب تفاصيل طلبك هنا..."></textarea>
+        </div>
+        <button class="whatsapp-btn" onclick="sendWhatsApp()">
+          💬 إرسال عبر WhatsApp
+        </button>
+        <button class="email-btn" onclick="sendEmail()">
+          📧 إرسال عبر البريد الإلكتروني
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">HomeVibe</span>
+        <p>نجعل كل منزل مكانًا يستحق العيش فيه، بأثاث يعكس ذوقك وشخصيتك.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>الأقسام</h4>
+        <ul>
+          <li><a href="#products">غرف نوم</a></li>
+          <li><a href="#products">غرف معيشة</a></li>
+          <li><a href="#products">مطابخ</a></li>
+          <li><a href="#products">كراسي وطاولات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+          <li><a href="#">سياسة الإرجاع</a></li>
+          <li><a href="#">الشروط والأحكام</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HomeVibe. جميع الحقوق محفوظة.</span>
+      <span>صُنع بـ ❤️ في مصر</span>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 سلة التسوق</h2>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <span>🛒</span>
+        <p>السلة فارغة حتى الآن</p>
+        <small style="color:var(--gray);font-size:0.82rem;">أضف منتجات لتظهر هنا</small>
+      </div>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none">
+      <div class="total-row"><span>المجموع الفرعي</span><span id="subtotal">0 جنيه</span></div>
+      <div class="total-row"><span>الشحن</span><span>مجاني 🎉</span></div>
+      <div class="total-row grand"><span>الإجمالي</span><span id="grandTotal">0 جنيه</span></div>
+      <button class="checkout-btn" onclick="goCheckout()">إتمام الطلب ←</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal" style="position:relative;">
+      <button class="close-modal" onclick="closeModal()">✕</button>
+      <div class="modal-img" id="modalImg">🛋️</div>
+      <div class="modal-body">
+        <div class="cat" id="modalCat">معيشة</div>
+        <h2 id="modalName">اسم المنتج</h2>
+        <div class="modal-price" id="modalPrice">0 جنيه</div>
+        <p class="modal-desc" id="modalDesc">وصف المنتج</p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div style="margin-bottom:1rem;">
+          <strong style="font-size:0.85rem;color:var(--gray-dark);margin-bottom:8px;display:block;">الألوان
+            المتاحة</strong>
+          <div class="color-opts" id="colorOpts"></div>
+        </div>
+        <div class="modal-actions">
+          <div class="modal-qty">
+            <button class="qty-btn" onclick="modalQtyChange(-1)">−</button>
+            <span class="qty-val" id="modalQty">1</span>
+            <button class="qty-btn" onclick="modalQtyChange(1)">+</button>
+          </div>
+          <button class="modal-add-btn" onclick="addModalToCart()">أضف إلى السلة 🛒</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ تم إضافة المنتج إلى السلة</div>
+  <script src="script.js"></script>
+</body>
+
+</html>
